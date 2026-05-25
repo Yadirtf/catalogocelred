@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #111827;
+  --font-geist-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --background: #050505;
+  --foreground: #f3f4f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #27272a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Swiper Custom Navigation */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #f97316 !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(228, 228, 231, 0.8) !important;
+  transition: all 0.2s ease !important;
+}
+
+.dark .swiper-button-next,
+.dark .swiper-button-prev {
+  background: rgba(23, 23, 23, 0.9) !important;
+  border: 1px solid rgba(39, 39, 42, 0.8) !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  transform: scale(1.05);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}
+
+.swiper-pagination-bullet {
+  background: #d4d4d8 !important;
+  opacity: 0.8 !important;
+  transition: all 0.3s ease !important;
+}
+
+.dark .swiper-pagination-bullet {
+  background: #3f3f46 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: linear-gradient(to right, #f97316, #dc2626) !important;
+  width: 18px !important;
+  border-radius: 4px !important;
+  opacity: 1 !important;
+}

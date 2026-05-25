@@ -1,0 +1,453 @@
+﻿[
+    {
+        "id":  "29d47cfb-6abe-4f88-9dc1-1fbf36486fe2",
+        "name":  "Infinix Hot 60I",
+        "brand":  "Infinix",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/infinix/infinix hot 60i.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "0b3eae84-94d5-4adf-9480-5d63d9998b48",
+        "name":  "Infinix Hot 60Pro+",
+        "brand":  "Infinix",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/infinix/infinix hot 60pro+.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "16e2552a-5a5a-420b-b23a-c5f27f90951b",
+        "name":  "Infinix Hot 60Pro",
+        "brand":  "Infinix",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/infinix/infinix hot 60pro.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "483d47d0-144d-4218-86f2-b822b4b15121",
+        "name":  "Infinix Note Edge",
+        "brand":  "Infinix",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/infinix/infinix note edge.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "2aea847c-f158-4276-8b54-3168c9bd6ce8",
+        "name":  "Infinix Smart 10",
+        "brand":  "Infinix",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/infinix/infinix smart 10.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "ff547596-bf9a-45d5-b28f-e2e5fea1f56b",
+        "name":  "Iphone 13",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 13.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "043481be-595f-46b1-9360-662edbd0d021",
+        "name":  "Iphone 14",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 14.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "892058a7-dff4-47ad-92e9-3fdfda5626a5",
+        "name":  "Iphone 15",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 15.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "f72f5747-5970-4188-b752-55cfb3a6c142",
+        "name":  "Iphone 16",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 16.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "2cb375f7-8a15-4113-8200-f544eab0b716",
+        "name":  "Iphone 17",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 17.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "d181416e-6119-4198-a3a1-d6499533344c",
+        "name":  "Iphone 17Pro Max",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 17pro max.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "428a53fa-05f2-4567-a771-dc8206c4bc07",
+        "name":  "Iphone 17Pro",
+        "brand":  "Iphone Nuevo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/iphone nuevo/iphone 17pro.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "d272d6fb-8a65-4f04-8500-1739039ac25f",
+        "name":  "Iphone 13 Pro Max Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 13 pro max seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "74596c2d-aeb4-41ed-b113-223baad30c1d",
+        "name":  "Iphone 13 Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 13 seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "c7c000d7-e350-4fa9-b538-62ffccdddcf0",
+        "name":  "Iphone 13Pro Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 13pro seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "17d19cdf-455d-4868-bf99-3dc5c63a83ae",
+        "name":  "Iphone 14 Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 14 seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "b2f86c35-ca0c-476d-9b5d-19cec531ce48",
+        "name":  "Iphone 14Pro Max Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 14pro max seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "18a42f0f-df11-4ad5-94d7-30c19ee1cac1",
+        "name":  "Iphone 14Pro Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 14pro seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "5302b9a3-839f-4dbb-837f-9c066edda898",
+        "name":  "Iphone 15 Pro Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 15 pro seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "eb6d8883-267a-4aac-8108-3bf49b814718",
+        "name":  "Iphone 15 Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 15 seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "100f24ff-14e3-4f72-820a-222f238c3b7d",
+        "name":  "Iphone 15Promaxseminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 15promaxseminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "ebd2c758-c3b0-477e-bec2-0cfb219b7bf1",
+        "name":  "Iphone 16 Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 16 seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "df9b8f5a-f8ac-402a-a40a-c1985b616278",
+        "name":  "Iphone 16Pro Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 16pro seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "f6e16e16-2d9e-4d86-8fe2-f04daa65ebcc",
+        "name":  "Iphone 16Promax Seminuevo",
+        "brand":  "Apple",
+        "condition":  "Seminuevo",
+        "imagePath":  "/catalog/iphone seminuevo/iphone 16promax seminuevo.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "870f2f9d-2ae3-40e9-a0f9-532a1c3a5eb7",
+        "name":  "Oppo A5x",
+        "brand":  "Oppo",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/oppo/Oppo a5x.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "a1bbbcc1-1bc4-41e0-a6ed-67763c4f1e87",
+        "name":  "Realme Note 70",
+        "brand":  "Realme",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/realme/Realme note 70.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "9f51b5ae-15f7-4aa4-8b42-1bf50c03bed2",
+        "name":  "Redmi 15 C",
+        "brand":  "Xiaomi Redmi",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/redmi/redmi 15 c.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "bbcf7ac2-0dd6-4bfa-b359-d274fb36e918",
+        "name":  "Redmi 15",
+        "brand":  "Xiaomi Redmi",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/redmi/Redmi 15.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "f7fb6892-e119-4adf-95ce-5ba91c0afd93",
+        "name":  "Redmi A7 Pro",
+        "brand":  "Xiaomi Redmi",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/redmi/redmi a7 pro.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "c378e012-3e06-42c4-bc00-a513b6022a63",
+        "name":  "Redmi Note 15 Pro",
+        "brand":  "Xiaomi Redmi",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/redmi/redmi note 15 pro.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "d35865f8-6b87-4700-99b6-3ea98e131c81",
+        "name":  "Redmi Note 15",
+        "brand":  "Xiaomi Redmi",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/redmi/redmi note 15.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "191c7b5d-8882-4b14-8cab-e73b75c75138",
+        "name":  "Samsung A07",
+        "brand":  "Samsung",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/samsung/samsung a07.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "618ee839-d720-4f6c-8f60-148c5337b33c",
+        "name":  "Samsung A17",
+        "brand":  "Samsung",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/samsung/samsung a17.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "5c1a8651-5e2f-46dd-840f-96d00274d481",
+        "name":  "Samsung A36",
+        "brand":  "Samsung",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/samsung/samsung a36.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "7b3fd4c1-5ffa-429a-9da2-914d99ef2347",
+        "name":  "Samsung A57",
+        "brand":  "Samsung",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/samsung/samsung a57.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "28afaf7f-0978-48e4-983f-993237d8a5b5",
+        "name":  "Samsung S25 Ultra",
+        "brand":  "Samsung",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/samsung/samsung s25 ultra.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "551405d5-3783-45f2-8b67-141670d21294",
+        "name":  "Tecno Pova Curve 2",
+        "brand":  "Tecno",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/tecno/Tecno Pova Curve 2.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "599ce460-578d-4081-812a-cd16e5704753",
+        "name":  "Tecno Spark 40",
+        "brand":  "Tecno",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/tecno/Tecno spark 40.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "216a8af7-1758-4b14-9088-ed5266f67cca",
+        "name":  "Tecno Spark 50",
+        "brand":  "Tecno",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/tecno/Tecno Spark 50.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "722652c2-feb1-4da9-93ee-0151de328b20",
+        "name":  "Tecno Spark Go 2",
+        "brand":  "Tecno",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/tecno/Tecno spark go 2.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    },
+    {
+        "id":  "5c89eeb1-e272-45a9-a29b-bb756b09ce26",
+        "name":  "Tecno Spark Go 3",
+        "brand":  "Tecno",
+        "condition":  "Nuevo",
+        "imagePath":  "/catalog/tecno/Tecno spark go 3.png",
+        "rawText":  "",
+        "lines":  [
+
+                  ]
+    }
+]
