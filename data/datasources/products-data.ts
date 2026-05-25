@@ -24,11 +24,11 @@ export const PRODUCTS_DATA: Product[] = [
     condition: 'Nuevo',
     imagePath: '/catalog/infinix/infinix hot 60promax.png',
     specs: {
-      rearCamera: '108 MP OIS',
-      frontCamera: '32 MP',
-      processor: 'MediaTek Dimensity 7020 5G',
-      display: 'AMOLED Curva de 6.78" 120Hz',
-      battery: '5000 mAh - Carga rápida 100W'
+      rearCamera: '50 MP OIS',
+      frontCamera: '13 MP',
+      processor: 'MediaTek Helio G200 6 nanometros',
+      display: 'AMOLED Curva 3D de 6.7" 120Hz',
+      battery: '5000 mAh - Carga rápida 45W'
     },
     slug: 'infinix-hot-60pro-plus'
   },
@@ -39,11 +39,11 @@ export const PRODUCTS_DATA: Product[] = [
     condition: 'Nuevo',
     imagePath: '/catalog/infinix/infinix hot 60pro.png',
     specs: {
-      rearCamera: '108 MP',
-      frontCamera: '16 MP',
-      processor: 'MediaTek Helio G99 Ultimate',
-      display: 'AMOLED 6.78" Full HD+ 120Hz',
-      battery: '5000 mAh - Carga rápida 68W'
+      rearCamera: '50 MP',
+      frontCamera: '13 MP',
+      processor: 'MediaTek Helio G200 6 nanometros',
+      display: 'AMOLED Curva 3D de 6.7" 120Hz',
+      battery: '5000 mAh - Carga rápida 45W'
     },
     slug: 'infinix-hot-60pro'
   },
@@ -54,11 +54,11 @@ export const PRODUCTS_DATA: Product[] = [
     condition: 'Nuevo',
     imagePath: '/catalog/infinix/infinix note edge.png',
     specs: {
-      rearCamera: '108 MP Triple',
-      frontCamera: '32 MP',
-      processor: 'MediaTek Dimensity 8020',
-      display: 'AMOLED Curva 3D 6.7" 144Hz',
-      battery: '5000 mAh - Carga de 68W y Carga Inalámbrica'
+      rearCamera: '50 MP Triple',
+      frontCamera: '13 MP',
+      processor: 'MediaTek Dimensity 7100 8 nucleos',
+      display: 'AMOLED Curva LTPS 3D 6.7" 144Hz',
+      battery: '6500 mAh - Carga de 45W'
     },
     slug: 'infinix-note-edge'
   },
@@ -69,11 +69,11 @@ export const PRODUCTS_DATA: Product[] = [
     condition: 'Nuevo',
     imagePath: '/catalog/infinix/infinix smart 10.png',
     specs: {
-      rearCamera: '13 MP Dual AI',
+      rearCamera: '8 MP Dual AI',
       frontCamera: '8 MP',
-      processor: 'MediaTek Helio G36 Octa-core',
-      display: 'Pantalla IPS LCD 6.6" HD+',
-      battery: '5000 mAh - Carga de 10W'
+      processor: 'Chipset Unisoc T7250 8 núcleos',
+      display: 'Pantalla IPS LCD 6.67" Pulgadas HD+',
+      battery: '5000 mAh - Carga de 15W'
     },
     slug: 'infinix-smart-10'
   },
@@ -103,9 +103,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Dual 12 MP con Photonic Engine',
       frontCamera: 'TrueDepth 12 MP con autoenfoque',
-      processor: 'Chip A15 Bionic (GPU de 5 núcleos)',
+      processor: 'Chip A15 Bionic (GPU de 6 núcleos)',
       display: 'Super Retina XDR OLED 6.1 pulgadas',
-      battery: '3279 mAh - Carga rápida 20W'
+      battery: '3227 mAh - Carga rápida 20W'
     },
     slug: 'iphone-14-nuevo'
   },
