@@ -22,7 +22,7 @@ export const PRODUCTS_DATA: Product[] = [
     name: 'Infinix Hot 60 Pro+',
     brand: 'Infinix',
     condition: 'Nuevo',
-    imagePath: '/catalog/infinix/infinix hot 60pro+.png',
+    imagePath: '/catalog/infinix/infinix hot 60promax.png',
     specs: {
       rearCamera: '108 MP OIS',
       frontCamera: '32 MP',
