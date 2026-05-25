@@ -35,7 +35,7 @@ export const CatalogSwiper: React.FC = () => {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 md:px-12 py-6 select-none relative group/swiper">
+    <div className="w-full max-w-6xl mx-auto px-4 md:px-12 py-6 select-none relative group/swiper">
       <Swiper
         modules={[Navigation, Pagination, EffectCoverflow, Keyboard]}
         effect={'coverflow'}
@@ -58,7 +58,7 @@ export const CatalogSwiper: React.FC = () => {
           const isFavorite = favorites.includes(product.id);
           return (
             <SwiperSlide key={product.id} className="transition-all duration-300">
-              <div className="relative mx-auto max-w-2xl h-[520px] rounded-3xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800/80 bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-900 dark:to-neutral-950 shadow-2xl flex flex-col md:flex-row">
+              <div className="relative mx-auto max-w-3xl h-[590px] md:h-[550px] rounded-3xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800/80 bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-900 dark:to-neutral-950 shadow-2xl flex flex-col md:flex-row">
                 
                 {/* Left side: Phone Display */}
                 <div className="relative md:w-1/2 bg-gradient-to-tr from-neutral-50 dark:from-neutral-950 to-neutral-100 dark:to-neutral-900/60 flex items-center justify-center p-8 overflow-hidden border-b md:border-b-0 md:border-r border-neutral-200/50 dark:border-neutral-800/40">
@@ -91,7 +91,7 @@ export const CatalogSwiper: React.FC = () => {
                   <img
                     src={product.imagePath}
                     alt={product.name}
-                    className="relative max-h-72 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 ease-out"
+                    className="relative max-h-52 md:max-h-90 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500 ease-out"
                   />
                 </div>
 

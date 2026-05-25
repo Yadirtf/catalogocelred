@@ -1,34 +1,40 @@
 "use client";
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useCatalog } from '../context/CatalogContext';
-import { X, Send, Heart, Share2, Copy, Check, Info, Cpu, Tv, Camera, Battery } from 'lucide-react';
+import { X, Send, Heart, Copy, Check, Info, Cpu, Tv, Camera, Battery, ZoomIn, ZoomOut, Maximize2, ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 
 export const ProductModal: React.FC = () => {
-  const { selectedProduct, setSelectedProduct, favorites, toggleFavorite } = useCatalog();
+  const { selectedProduct, setSelectedProduct, favorites, toggleFavorite, filteredProducts } = useCatalog();
   
   // States
   const [copied, setCopied] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0, y: 0 });
   const [isZoomed, setIsZoomed] = useState(false);
 
+  // Lightbox States
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxZoom, setLightboxZoom] = useState(1);
+
   // Zoom Ref
   const containerRef = useRef<HTMLDivElement>(null);
 
-  if (!selectedProduct) return null;
-
-  const isFavorite = favorites.includes(selectedProduct.id);
+  const isFavorite = selectedProduct ? favorites.includes(selectedProduct.id) : false;
+  const currentIndex = selectedProduct ? filteredProducts.findIndex((p) => p.id === selectedProduct.id) : -1;
 
   // Close modal handler
   const handleClose = () => {
     setSelectedProduct(null);
     setIsZoomed(false);
+    setIsLightboxOpen(false);
+    setLightboxZoom(1);
   };
 
   // Generate WhatsApp Message
   const handleWhatsAppOrder = () => {
+    if (!selectedProduct) return;
     // Confetti effect!
     confetti({
       particleCount: 120,
@@ -46,6 +52,7 @@ export const ProductModal: React.FC = () => {
 
   // Share Link copy handler
   const handleCopyLink = () => {
+    if (!selectedProduct) return;
     // Generate individual shareable link (uses slug)
     const shareUrl = `${window.location.origin}/productos/${selectedProduct.slug}`;
     navigator.clipboard.writeText(shareUrl).then(() => {
@@ -63,6 +70,57 @@ export const ProductModal: React.FC = () => {
     setZoomPos({ x, y });
   };
 
+  // Prev/Next handlers
+  const handlePrevProduct = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    if (currentIndex > 0) {
+      setSelectedProduct(filteredProducts[currentIndex - 1]);
+      setIsZoomed(false);
+      setLightboxZoom(1);
+    }
+  };
+
+  const handleNextProduct = (e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    if (currentIndex < filteredProducts.length - 1) {
+      setSelectedProduct(filteredProducts[currentIndex + 1]);
+      setIsZoomed(false);
+      setLightboxZoom(1);
+    }
+  };
+
+  // Keyboard Navigation & Escape handler
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedProduct) return;
+      if (e.key === 'ArrowLeft') {
+        handlePrevProduct();
+      } else if (e.key === 'ArrowRight') {
+        handleNextProduct();
+      } else if (e.key === 'Escape') {
+        if (isLightboxOpen) {
+          setIsLightboxOpen(false);
+          setLightboxZoom(1);
+        } else {
+          handleClose();
+        }
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedProduct, currentIndex, isLightboxOpen, filteredProducts]);
+
+  // Handle Wheel Scroll zoom inside Lightbox
+  const handleWheel = (e: React.WheelEvent) => {
+    if (!isLightboxOpen) return;
+    e.preventDefault();
+    const zoomFactor = 0.25;
+    const nextZoom = e.deltaY < 0 ? lightboxZoom + zoomFactor : lightboxZoom - zoomFactor;
+    setLightboxZoom(Math.max(1, Math.min(4, nextZoom)));
+  };
+
+  if (!selectedProduct) return null;
+
   return (
     <AnimatePresence>
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
@@ -76,19 +134,40 @@ export const ProductModal: React.FC = () => {
           className="fixed inset-0 bg-neutral-950/80 backdrop-blur-xl"
         />
 
+        {/* Floating navigation buttons outside the modal (Desktop only) */}
+        {currentIndex > 0 && (
+          <button
+            onClick={handlePrevProduct}
+            className="fixed left-6 lg:left-12 top-1/2 -translate-y-1/2 z-50 p-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:scale-110 active:scale-95 shadow-xl transition-all cursor-pointer hidden md:flex"
+            aria-label="Producto anterior"
+          >
+            <ChevronLeft className="w-6 h-6" />
+          </button>
+        )}
+
+        {currentIndex < filteredProducts.length - 1 && (
+          <button
+            onClick={handleNextProduct}
+            className="fixed right-6 lg:right-12 top-1/2 -translate-y-1/2 z-50 p-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 text-white hover:scale-110 active:scale-95 shadow-xl transition-all cursor-pointer hidden md:flex"
+            aria-label="Producto siguiente"
+          >
+            <ChevronRight className="w-6 h-6" />
+          </button>
+        )}
+
         {/* Modal Container */}
         <motion.div
           initial={{ opacity: 0, scale: 0.93, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.93, y: 20 }}
           transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-          className="relative w-full max-w-4xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[90vh] md:max-h-[85vh]"
+          className="relative w-full max-w-5xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl overflow-hidden shadow-2xl z-10 flex flex-col md:flex-row max-h-[92vh] md:max-h-[88vh]"
         >
           
           {/* Close button */}
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 z-20 p-2 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 cursor-pointer shadow-sm"
+            className="absolute top-4 right-4 z-20 p-2.5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-neutral-850 dark:hover:text-neutral-200 cursor-pointer shadow-sm"
           >
             <X className="w-5 h-5" />
           </button>
@@ -117,23 +196,31 @@ export const ProductModal: React.FC = () => {
               onMouseMove={handleMouseMove}
               onMouseEnter={() => setIsZoomed(true)}
               onMouseLeave={() => setIsZoomed(false)}
-              className="relative w-full h-80 flex items-center justify-center cursor-zoom-in overflow-hidden rounded-2xl"
+              onClick={() => setIsLightboxOpen(true)}
+              className="relative w-full h-[280px] md:h-[450px] flex items-center justify-center cursor-zoom-in overflow-hidden rounded-2xl group/modal-img"
             >
               <img
                 src={selectedProduct.imagePath}
                 alt={selectedProduct.name}
-                className="max-h-72 object-contain drop-shadow-2xl transition-transform duration-100 ease-out"
+                className="max-h-64 md:max-h-[380px] object-contain drop-shadow-2xl transition-transform duration-100 ease-out"
                 style={{
                   transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                  transform: isZoomed ? 'scale(2.2)' : 'scale(1)'
+                  transform: isZoomed ? 'scale(2.0)' : 'scale(1)'
                 }}
               />
+              
+              {/* Expand floating button overlay */}
+              <div className="absolute inset-0 bg-neutral-900/5 group-hover/modal-img:bg-neutral-900/0 transition-colors duration-350 pointer-events-none" />
+              
+              <div className="absolute top-4 right-4 p-2.5 rounded-full bg-white/90 dark:bg-neutral-950/90 text-neutral-600 dark:text-neutral-355 opacity-0 group-hover/modal-img:opacity-100 transition-opacity duration-300 shadow-md">
+                <Maximize2 className="w-4.5 h-4.5" />
+              </div>
             </div>
             
             {/* Zoom helper label */}
-            <div className="absolute bottom-6 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-[10px] text-neutral-500 font-semibold tracking-wide backdrop-blur-sm pointer-events-none">
+            <div className="absolute bottom-6 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-[10px] text-neutral-500 dark:text-neutral-400 font-semibold tracking-wide backdrop-blur-sm pointer-events-none">
               <Info className="w-3.5 h-3.5" />
-              Pasa el cursor para hacer zoom interactivo
+              Pasa el cursor para zoom rápido • Clic para pantalla completa
             </div>
           </div>
 
@@ -247,6 +334,142 @@ export const ProductModal: React.FC = () => {
           </div>
 
         </motion.div>
+
+      {/* Lightbox Visor de Pantalla Completa */}
+      <AnimatePresence>
+        {isLightboxOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-neutral-950/96 backdrop-blur-2xl p-4 select-none"
+            onWheel={handleWheel}
+          >
+            {/* Header of Lightbox */}
+            <div className="w-full max-w-7xl flex items-center justify-between py-2.5 px-4 z-10">
+              <div className="flex flex-col">
+                <span className="text-[10px] font-black uppercase tracking-widest text-orange-500">
+                  {selectedProduct.brand}
+                </span>
+                <h4 className="text-sm font-bold text-white leading-none mt-1">
+                  {selectedProduct.name}
+                </h4>
+              </div>
+              
+              <button
+                onClick={() => {
+                  setIsLightboxOpen(false);
+                  setLightboxZoom(1);
+                }}
+                className="p-2.5 rounded-full bg-white/10 text-neutral-300 hover:text-white hover:bg-white/20 transition-all cursor-pointer shadow-sm"
+                aria-label="Cerrar visor"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Main Interactive Image Showcase */}
+            <div className="relative flex-grow w-full flex items-center justify-center overflow-hidden">
+              
+              {/* Prev Arrow */}
+              {currentIndex > 0 && (
+                <button
+                  onClick={handlePrevProduct}
+                  className="absolute left-4 lg:left-8 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  aria-label="Producto anterior"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+              )}
+
+              {/* Zoomable Image Wrapper */}
+              <div className="relative w-full h-full flex items-center justify-center">
+                <motion.img
+                  src={selectedProduct.imagePath}
+                  alt={selectedProduct.name}
+                  drag={lightboxZoom > 1}
+                  // Allow panning within calculated boundary constraints
+                  dragConstraints={{
+                    left: -200 * (lightboxZoom - 1),
+                    right: 200 * (lightboxZoom - 1),
+                    top: -200 * (lightboxZoom - 1),
+                    bottom: 200 * (lightboxZoom - 1)
+                  }}
+                  dragElastic={0.15}
+                  animate={{
+                    scale: lightboxZoom,
+                    x: lightboxZoom === 1 ? 0 : undefined,
+                    y: lightboxZoom === 1 ? 0 : undefined
+                  }}
+                  transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+                  className={`max-h-[72vh] max-w-[85vw] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.6)] select-none ${
+                    lightboxZoom > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in'
+                  }`}
+                  onClick={() => {
+                    if (lightboxZoom === 1) {
+                      setLightboxZoom(2);
+                    } else {
+                      setLightboxZoom(1);
+                    }
+                  }}
+                />
+              </div>
+
+              {/* Next Arrow */}
+              {currentIndex < filteredProducts.length - 1 && (
+                <button
+                  onClick={handleNextProduct}
+                  className="absolute right-4 lg:right-8 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 text-white hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                  aria-label="Producto siguiente"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              )}
+            </div>
+
+            {/* Controls Pill Bar */}
+            <div className="mb-2 z-10 flex items-center gap-4 bg-neutral-900/80 border border-neutral-850 px-5 py-2.5 rounded-2xl backdrop-blur-md">
+              <button
+                disabled={lightboxZoom <= 1}
+                onClick={() => setLightboxZoom(prev => Math.max(1, prev - 0.5))}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-white disabled:opacity-40 disabled:hover:text-neutral-450 transition-all cursor-pointer"
+                aria-label="Alejar"
+              >
+                <ZoomOut className="w-4 h-4" />
+              </button>
+              
+              <span className="text-[10px] font-black text-neutral-300 font-mono min-w-[32px] text-center">
+                {Math.round(lightboxZoom * 100)}%
+              </span>
+              
+              <button
+                disabled={lightboxZoom >= 4}
+                onClick={() => setLightboxZoom(prev => Math.min(4, prev + 0.5))}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-white disabled:opacity-40 disabled:hover:text-neutral-450 transition-all cursor-pointer"
+                aria-label="Acercar"
+              >
+                <ZoomIn className="w-4 h-4" />
+              </button>
+
+              <div className="w-[1px] h-4 bg-neutral-850" />
+
+              <button
+                onClick={() => setLightboxZoom(1)}
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-white transition-all cursor-pointer"
+                title="Restablecer"
+                aria-label="Restablecer zoom"
+              >
+                <RotateCcw className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Visual Guide helper */}
+            <p className="text-[9px] text-neutral-500 font-bold mb-2 uppercase tracking-widest text-center">
+              Desplázate, haz pinza o haz clic para zoom. Arrastra para mover la imagen.
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
       </div>
     </AnimatePresence>
   );

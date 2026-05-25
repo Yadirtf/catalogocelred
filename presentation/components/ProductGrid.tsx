@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Smartphone, RefreshCw } from 'lucide-react';
 
 export const ProductGrid: React.FC = () => {
-  const { filteredProducts, isLoading, setSearch, setSelectedBrand, setSelectedCondition } = useCatalog();
+  const { filteredProducts, isLoading, setSearch, setSelectedBrand, setSelectedCondition, viewDensity } = useCatalog();
 
   const handleResetFilters = () => {
     setSearch('');
@@ -17,11 +17,17 @@ export const ProductGrid: React.FC = () => {
 
   if (isLoading && filteredProducts.length === 0) {
     return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <div className={`grid gap-8 transition-all duration-500 ${
+        viewDensity === 'detailed'
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+      }`}>
         {Array.from({ length: 8 }).map((_, index) => (
           <div
             key={index}
-            className="flex flex-col h-[450px] bg-white dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl overflow-hidden animate-pulse p-6"
+            className={`flex flex-col bg-white dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800/50 rounded-3xl overflow-hidden animate-pulse p-6 transition-all duration-300 ${
+              viewDensity === 'detailed' ? 'h-[500px]' : 'h-[450px]'
+            }`}
           >
             <div className="w-20 h-5 bg-neutral-200 dark:bg-neutral-800 rounded-full mb-6" />
             <div className="flex-grow flex items-center justify-center p-8 bg-neutral-50 dark:bg-neutral-950 rounded-2xl mb-6">
@@ -80,7 +86,11 @@ export const ProductGrid: React.FC = () => {
         ) : (
           <motion.div
             key="grid-layout"
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className={`grid gap-8 transition-all duration-500 ${
+              viewDensity === 'detailed'
+                ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3'
+                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+            }`}
           >
             {filteredProducts.map((product) => (
               <div key={product.id}>

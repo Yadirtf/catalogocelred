@@ -13,6 +13,7 @@ interface CatalogContextType {
   selectedBrand: string;
   selectedCondition: 'Nuevo' | 'Seminuevo' | 'all';
   viewMode: 'grid' | 'magazine';
+  viewDensity: 'compact' | 'detailed';
   favorites: string[];
   selectedProduct: Product | null;
   isLoading: boolean;
@@ -21,6 +22,7 @@ interface CatalogContextType {
   setSelectedBrand: (brand: string) => void;
   setSelectedCondition: (condition: 'Nuevo' | 'Seminuevo' | 'all') => void;
   setViewMode: (mode: 'grid' | 'magazine') => void;
+  setViewDensity: (density: 'compact' | 'detailed') => void;
   toggleFavorite: (productId: string) => void;
   setSelectedProduct: (product: Product | null) => void;
 }
@@ -41,10 +43,18 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [selectedBrand, setSelectedBrand] = useState('all');
   const [selectedCondition, setSelectedCondition] = useState<'Nuevo' | 'Seminuevo' | 'all'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'magazine'>('grid');
+  const [viewDensity, setViewDensityState] = useState<'compact' | 'detailed'>('detailed');
   const [favorites, setFavorites] = useState<string[]>([]);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isPending, startTransition] = useTransition();
+
+  const setViewDensity = (density: 'compact' | 'detailed') => {
+    setViewDensityState(density);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('celred-catalog-density', density);
+    }
+  };
 
   // Load all products and brands on mount
   useEffect(() => {
@@ -61,6 +71,10 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
           const stored = localStorage.getItem('celred-catalog-favorites');
           if (stored) {
             setFavorites(JSON.parse(stored));
+          }
+          const storedDensity = localStorage.getItem('celred-catalog-density');
+          if (storedDensity === 'compact' || storedDensity === 'detailed') {
+            setViewDensityState(storedDensity);
           }
         }
       } catch (err) {
@@ -111,6 +125,7 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
         selectedBrand,
         selectedCondition,
         viewMode,
+        viewDensity,
         favorites,
         selectedProduct,
         isLoading: isLoading || isPending,
@@ -118,6 +133,7 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
         setSelectedBrand,
         setSelectedCondition,
         setViewMode,
+        setViewDensity,
         toggleFavorite,
         setSelectedProduct,
       }}

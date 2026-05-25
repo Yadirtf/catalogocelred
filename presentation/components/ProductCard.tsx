@@ -11,7 +11,7 @@ interface ProductCardProps {
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { favorites, toggleFavorite, setSelectedProduct } = useCatalog();
+  const { favorites, toggleFavorite, setSelectedProduct, viewDensity } = useCatalog();
   const isFavorite = favorites.includes(product.id);
 
   // Generate WhatsApp Message
@@ -63,7 +63,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       </div>
 
       {/* Image Gallery Showcase */}
-      <div className="relative flex items-center justify-center p-8 bg-gradient-to-b from-neutral-50 dark:from-neutral-950 to-transparent min-h-[250px] overflow-hidden">
+      <div className={`relative flex items-center justify-center p-8 bg-gradient-to-b from-neutral-50 dark:from-neutral-950 to-transparent overflow-hidden transition-all duration-300 ${
+        viewDensity === 'detailed' ? 'min-h-[300px]' : 'min-h-[240px]'
+      }`}>
         
         {/* Glow Background Effect */}
         <div className="absolute w-44 h-44 rounded-full bg-orange-500/5 dark:bg-orange-500/3 blur-3xl group-hover:scale-125 transition-transform duration-500" />
@@ -72,7 +74,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <img
           src={product.imagePath}
           alt={product.name}
-          className="relative max-h-48 object-contain drop-shadow-xl group-hover:scale-106 transition-transform duration-500 ease-out"
+          className={`relative object-contain drop-shadow-xl transition-transform duration-500 ease-out ${
+            viewDensity === 'detailed'
+              ? 'max-h-60 group-hover:scale-110'
+              : 'max-h-44 group-hover:scale-106'
+          }`}
           loading="lazy"
         />
       </div>
