@@ -148,9 +148,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Fusión 48 MP + 48 MP Ultra gran angular',
       frontCamera: 'TrueDepth 24 MP con Dynamic Island',
-      processor: 'Chip A19 (Próxima Generación)',
+      processor: 'Chip A19 (6 núcleos)',
       display: 'Super Retina XDR OLED 6.3" ProMotion 120Hz',
-      battery: '3650 mAh - Carga rápida de 30W'
+      battery: '3692 mAh - Carga rápida de 30W'
     },
     slug: 'iphone-17-nuevo'
   },
@@ -163,9 +163,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Triple 48 MP (Fusión, Ultra gran angular, Teleobjetivo 5x)',
       frontCamera: 'TrueDepth 24 MP con Face ID bajo pantalla',
-      processor: 'Chip A19 Pro (Potencia y Eficiencia)',
+      processor: 'Chip A19 Pro (6 núcleos)',
       display: 'Super Retina XDR OLED 6.9" ProMotion 120Hz',
-      battery: '4850 mAh - Carga rápida de 45W'
+      battery: '8000 mAh - Carga rápida de 45W'
     },
     slug: 'iphone-17-pro-max-nuevo'
   },
@@ -178,9 +178,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Triple 48 MP con sensor avanzado LiDAR',
       frontCamera: 'TrueDepth 24 MP con Dynamic Island',
-      processor: 'Chip A19 Pro (3nm)',
+      processor: 'Chip A19 Pro (6 núcleos)',
       display: 'Super Retina XDR OLED 6.3" ProMotion 120Hz',
-      battery: '3800 mAh - Carga rápida de 35W'
+      battery: '3700 mAh - Carga rápida de 40W'
     },
     slug: 'iphone-17-pro-nuevo'
   },
@@ -195,9 +195,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Triple 12 MP (Gran angular, Ultra gran angular, Teleobjetivo 3x)',
       frontCamera: 'TrueDepth 12 MP',
-      processor: 'Chip A15 Bionic (GPU de 5 núcleos)',
+      processor: 'Chip A15 Bionic (GPU de 6 núcleos)',
       display: 'Super Retina XDR OLED 6.7" ProMotion 120Hz',
-      battery: '4352 mAh - Batería Excelente Estado'
+      battery: '3227 mAh 20W- Batería Excelente Estado'
     },
     slug: 'iphone-13-pro-max-seminuevo'
   },
@@ -212,7 +212,7 @@ export const PRODUCTS_DATA: Product[] = [
       frontCamera: 'TrueDepth 12 MP',
       processor: 'Chip A15 Bionic (6 núcleos)',
       display: 'Super Retina XDR OLED 6.1 pulgadas',
-      battery: '3227 mAh - Rendimiento Óptimo'
+      battery: '3227 mAh 20W- Rendimiento Óptimo'
     },
     slug: 'iphone-13-seminuevo'
   },
@@ -225,9 +225,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Triple 12 MP con Escáner LiDAR',
       frontCamera: 'TrueDepth 12 MP',
-      processor: 'Chip A15 Bionic con GPU de 5 núcleos',
+      processor: 'Chip A15 Bionic con GPU de 6 núcleos',
       display: 'Super Retina XDR OLED 6.1" ProMotion 120Hz',
-      battery: '3095 mAh - Estado Físico y Funcional 10/10'
+      battery: '3009 mAh 20W- Estado Físico y Funcional 10/10'
     },
     slug: 'iphone-13-pro-seminuevo'
   },
@@ -240,9 +240,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Dual 12 MP con Modo Acción y Cine',
       frontCamera: 'TrueDepth 12 MP con autofoco',
-      processor: 'Chip A15 Bionic (GPU de 5 núcleos)',
+      processor: 'Chip A15 Bionic (GPU de 6 núcleos)',
       display: 'Super Retina XDR OLED 6.1 pulgadas',
-      battery: '3279 mAh - Garantía de Batería'
+      battery: '3227 mAh 20W - Garantía de Batería'
     },
     slug: 'iphone-14-seminuevo'
   },
@@ -255,9 +255,9 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: 'Triple 48 MP + 12 MP + 12 MP con zoom óptico 3x',
       frontCamera: 'TrueDepth 12 MP con Dynamic Island',
-      processor: 'Chip A16 Bionic (4nm)',
+      processor: 'Chip A16 Bionic (6 núcleos)',
       display: 'Super Retina XDR OLED 6.7" Dynamic Island 120Hz',
-      battery: '4323 mAh - Batería y Pantalla Certificadas'
+      battery: '4323 mAh 20W - Batería y Pantalla Certificadas'
     },
     slug: 'iphone-14-pro-max-seminuevo'
   },
@@ -285,7 +285,7 @@ export const PRODUCTS_DATA: Product[] = [
     specs: {
       rearCamera: '48 MP (Principal) + Ultra gran angular + Teleobjetivo 3x',
       frontCamera: 'TrueDepth 12 MP',
-      processor: 'Chip A17 Pro (6 núcleos - GPU de 6 núcleos)',
+      processor: 'Chip A17 Pro (GPU de 6 núcleos)',
       display: 'Super Retina XDR OLED 6.1" ProMotion 120Hz',
       battery: '3274 mAh - Carga rápida de 20W'
     },
@@ -375,11 +375,11 @@ export const PRODUCTS_DATA: Product[] = [
     condition: 'Nuevo',
     imagePath: '/catalog/oppo/Oppo a5x.png',
     specs: {
-      rearCamera: '13 MP + 2 MP (Sensor de profundidad)',
+      rearCamera: '32 MP + 2 MP (Sensor de profundidad)',
       frontCamera: '8 MP con Belleza AI',
       processor: 'MediaTek Helio P35 (8 núcleos a 2.3 GHz)',
-      display: 'Panel IPS LCD 6.2 pulgadas HD+',
-      battery: '4230 mAh - Excelente eficiencia de batería'
+      display: 'Panel IPS LCD 6.67 pulgadas HD+',
+      battery: '6000 mAh - Excelente eficiencia de batería'
     },
     slug: 'oppo-a5x'
   },
@@ -396,7 +396,7 @@ export const PRODUCTS_DATA: Product[] = [
       frontCamera: '8 MP',
       processor: 'UNISOC T612 Octa-core',
       display: 'Pantalla IPS LCD 6.74" 90Hz fluida',
-      battery: '5000 mAh - Carga rápida SUPERVOOC'
+      battery: '6300 mAh - Carga rápida SUPERVOOC'
     },
     slug: 'realme-note-70'
   },
@@ -412,8 +412,8 @@ export const PRODUCTS_DATA: Product[] = [
       rearCamera: '50 MP Principal + Lente Auxiliar',
       frontCamera: '13 MP',
       processor: 'MediaTek Helio G91-Ultra',
-      display: 'Pantalla IPS LCD 6.79" FHD+ 90Hz',
-      battery: '5030 mAh - Carga rápida de 33W'
+      display: 'Pantalla IPS LCD 6.9" FHD+ 90Hz',
+      battery: '7000 mAh - Carga rápida de 33W'
     },
     slug: 'redmi-15'
   },
@@ -427,8 +427,8 @@ export const PRODUCTS_DATA: Product[] = [
       rearCamera: '50 MP Inteligencia Artificial',
       frontCamera: '8 MP',
       processor: 'MediaTek Helio G85 (8 núcleos)',
-      display: 'IPS LCD 6.74 pulgadas HD+ 90Hz',
-      battery: '5000 mAh - Carga de 18W'
+      display: 'IPS LCD 6.69 pulgadas HD+ 90Hz',
+      battery: '6000 mAh - Carga de 33W'
     },
     slug: 'redmi-15c'
   },
@@ -442,8 +442,8 @@ export const PRODUCTS_DATA: Product[] = [
       rearCamera: '50 MP Dual AI',
       frontCamera: '8 MP',
       processor: 'MediaTek Helio G88 Octa-core',
-      display: 'IPS LCD 6.8 pulgadas FHD+',
-      battery: '5000 mAh - Carga de 18W'
+      display: 'IPS LCD 6.9 pulgadas FHD+',
+      battery: '6000 mAh - Carga de 33W'
     },
     slug: 'redmi-a7-pro'
   },
@@ -458,7 +458,7 @@ export const PRODUCTS_DATA: Product[] = [
       frontCamera: '32 MP',
       processor: 'MediaTek Dimensity 7200-Ultra (4nm)',
       display: 'AMOLED CrystalRes 1.5K 6.67" 120Hz',
-      battery: '5100 mAh - Carga HyperCharge de 67W'
+      battery: '6500 mAh - Carga HyperCharge de 67W'
     },
     slug: 'redmi-note-15-pro'
   },
@@ -473,7 +473,7 @@ export const PRODUCTS_DATA: Product[] = [
       frontCamera: '16 MP',
       processor: 'Snapdragon 685 (6nm)',
       display: 'AMOLED 6.67" FHD+ 120Hz 1800 nits',
-      battery: '5000 mAh - Carga rápida de 33W'
+      battery: '6000 mAh - Carga rápida de 33W'
     },
     slug: 'redmi-note-15'
   },
